@@ -29,15 +29,16 @@
                         <label for="jenis_aset" class="block text-sm font-semibold text-slate-700 mb-2">
                             Jenis Aset <span class="text-red-500">*</span>
                         </label>
-                        <input
-                            type="text"
+                        <select
                             name="jenis_aset"
                             id="jenis_aset"
                             required
-                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400"
-                            placeholder="Contoh: AC, Meja, Kursi"
-                            value="{{ old('jenis_aset', $aset->jenis_aset) }}"
+                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900"
                         >
+                            <option value="">Pilih Jenis Aset</option>
+                            <option value="Gedung" {{ old('jenis_aset', $aset->jenis_aset) == 'Gedung' ? 'selected' : '' }}>Gedung</option>
+                            <option value="Peralatan dan Mesin" {{ old('jenis_aset', $aset->jenis_aset) == 'Peralatan dan Mesin' ? 'selected' : '' }}>Peralatan dan Mesin</option>
+                        </select>
                         @error('jenis_aset')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -48,15 +49,17 @@
                         <label for="lokasi_aset" class="block text-sm font-semibold text-slate-700 mb-2">
                             Lokasi Aset <span class="text-red-500">*</span>
                         </label>
-                        <input
-                            type="text"
+                        <select
                             name="lokasi_aset"
                             id="lokasi_aset"
                             required
-                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400"
-                            placeholder="Contoh: Gedung A Lantai 2"
-                            value="{{ old('lokasi_aset', $aset->lokasi_aset) }}"
+                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900"
                         >
+                            <option value="">Pilih Lokasi Aset</option>
+                            <option value="Ciracas ( pusat )" {{ old('lokasi_aset', $aset->lokasi_aset) == 'Ciracas ( pusat )' ? 'selected' : '' }}>Ciracas ( pusat )</option>
+                            <option value="P4" {{ old('lokasi_aset', $aset->lokasi_aset) == 'P4' ? 'selected' : '' }}>P4</option>
+                            <option value="Kanper" {{ old('lokasi_aset', $aset->lokasi_aset) == 'Kanper' ? 'selected' : '' }}>Kanper</option>
+                        </select>
                         @error('lokasi_aset')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
