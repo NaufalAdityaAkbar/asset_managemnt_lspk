@@ -128,14 +128,23 @@
                         <label for="nomor_seri" class="block text-sm font-semibold text-slate-700 mb-2">
                             Nomor Seri
                         </label>
-                        <input
-                            type="text"
-                            name="nomor_seri"
-                            id="nomor_seri"
-                            class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400"
-                            placeholder="Serial number"
-                            value="{{ old('nomor_seri', $aset->nomor_seri) }}"
-                        >
+                        <div class="flex gap-2">
+                            <input
+                                type="text"
+                                name="nomor_seri"
+                                id="nomor_seri"
+                                class="flex-1 px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400"
+                                placeholder="Serial number"
+                                value="{{ old('nomor_seri', $aset->nomor_seri) }}"
+                            >
+                            <button
+                                type="button"
+                                onclick="generateSerialNumber()"
+                                class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
+                            >
+                                Generate
+                            </button>
+                        </div>
                         @error('nomor_seri')
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
@@ -269,3 +278,12 @@
         </div>
     </div>
 @endsection
+
+<script>
+    function generateSerialNumber() {
+        const year = new Date().getFullYear();
+        const randomNum = Math.floor(Math.random() * 100000).toString().padStart(5, '0');
+        const serialNumber = `AST-${year}-${randomNum}`;
+        document.getElementById('nomor_seri').value = serialNumber;
+    }
+</script>

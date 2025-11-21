@@ -59,6 +59,11 @@ class GedungController extends Controller
             'foto_aset' => 'nullable|image|mimes:jpeg,png,jpg|max:5120',
         ]);
 
+        // Auto-generate serial number if not provided
+        if (empty($validated['nomor_seri'])) {
+            $validated['nomor_seri'] = AsetGedung::generateSerialNumber();
+        }
+
         // Handle file uploads
         if ($request->hasFile('manual_book')) {
             $validated['manual_book'] = $request->file('manual_book')->store('manual-books', 'public');

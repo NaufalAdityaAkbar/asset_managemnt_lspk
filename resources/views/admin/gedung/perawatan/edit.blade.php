@@ -41,69 +41,75 @@
                 @enderror
             </div>
 
-            <!-- Aktivitas 1 -->
-            <div class="mb-6">
-                <label for="aktivitas_1" class="block text-sm font-medium text-slate-700 mb-2">
-                    Aktivitas 1 (pemeliharaan/perawatan/perizinan) <span class="text-red-500">*</span>
-                </label>
-                <select name="aktivitas_1" id="aktivitas_1" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('aktivitas_1') border-red-500 @enderror">
-                    <option value="">-- Pilih Aktivitas --</option>
-                    <option value="pemeliharaan" {{ old('aktivitas_1', $perawatan->aktivitas_1) == 'pemeliharaan' ? 'selected' : '' }}>Pemeliharaan</option>
-                    <option value="perawatan" {{ old('aktivitas_1', $perawatan->aktivitas_1) == 'perawatan' ? 'selected' : '' }}>Perawatan</option>
-                    <option value="perizinan" {{ old('aktivitas_1', $perawatan->aktivitas_1) == 'perizinan' ? 'selected' : '' }}>Perizinan</option>
-                </select>
-                @error('aktivitas_1')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+            <!-- Two Column Grid -->
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <!-- Aktivitas 1 -->
+                <div>
+                    <label for="aktivitas_1" class="block text-sm font-medium text-slate-700 mb-2">
+                        Aktivitas 1 (pemeliharaan/perawatan/perizinan) <span class="text-red-500">*</span>
+                    </label>
+                    <select name="aktivitas_1" id="aktivitas_1" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('aktivitas_1') border-red-500 @enderror">
+                        <option value="">-- Pilih Aktivitas --</option>
+                        <option value="pemeliharaan" {{ old('aktivitas_1', $perawatan->aktivitas_1) == 'pemeliharaan' ? 'selected' : '' }}>Pemeliharaan</option>
+                        <option value="perawatan" {{ old('aktivitas_1', $perawatan->aktivitas_1) == 'perawatan' ? 'selected' : '' }}>Perawatan</option>
+                        <option value="perizinan" {{ old('aktivitas_1', $perawatan->aktivitas_1) == 'perizinan' ? 'selected' : '' }}>Perizinan</option>
+                    </select>
+                    @error('aktivitas_1')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <!-- Aktivitas 2 -->
+                <div>
+                    <label for="aktivitas_2" class="block text-sm font-medium text-slate-700 mb-2">
+                        Aktivitas 2 (opsional)
+                    </label>
+                    <input type="text" name="aktivitas_2" id="aktivitas_2" value="{{ old('aktivitas_2', $perawatan->aktivitas_2) }}" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('aktivitas_2') border-red-500 @enderror" placeholder="Masukkan aktivitas tambahan (opsional)">
+                    @error('aktivitas_2')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
-            <!-- Aktivitas 2 -->
-            <div class="mb-6">
-                <label for="aktivitas_2" class="block text-sm font-medium text-slate-700 mb-2">
-                    Aktivitas 2 (opsional)
-                </label>
-                <input type="text" name="aktivitas_2" id="aktivitas_2" value="{{ old('aktivitas_2', $perawatan->aktivitas_2) }}" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('aktivitas_2') border-red-500 @enderror" placeholder="Masukkan aktivitas tambahan (opsional)">
-                @error('aktivitas_2')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
+            <!-- Two Column Grid -->
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <!-- Periode -->
+                <div>
+                    <label for="periode" class="block text-sm font-medium text-slate-700 mb-2">
+                        Periode: mingguan/bulanan/2-12 bulan/tahunan <span class="text-red-500">*</span>
+                    </label>
+                    <select name="periode" id="periode" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('periode') border-red-500 @enderror">
+                        <option value="">-- Pilih Periode --</option>
+                        <option value="mingguan" {{ old('periode', $perawatan->periode) == 'mingguan' ? 'selected' : '' }}>Mingguan</option>
+                        <option value="bulanan" {{ old('periode', $perawatan->periode) == 'bulanan' ? 'selected' : '' }}>Bulanan</option>
+                        <option value="2 bulan" {{ old('periode', $perawatan->periode) == '2 bulan' ? 'selected' : '' }}>2 Bulan</option>
+                        <option value="3 bulan" {{ old('periode', $perawatan->periode) == '3 bulan' ? 'selected' : '' }}>3 Bulan</option>
+                        <option value="4 bulan" {{ old('periode', $perawatan->periode) == '4 bulan' ? 'selected' : '' }}>4 Bulan</option>
+                        <option value="5 bulan" {{ old('periode', $perawatan->periode) == '5 bulan' ? 'selected' : '' }}>5 Bulan</option>
+                        <option value="6 bulan" {{ old('periode', $perawatan->periode) == '6 bulan' ? 'selected' : '' }}>6 Bulan</option>
+                        <option value="7 bulan" {{ old('periode', $perawatan->periode) == '7 bulan' ? 'selected' : '' }}>7 Bulan</option>
+                        <option value="8 bulan" {{ old('periode', $perawatan->periode) == '8 bulan' ? 'selected' : '' }}>8 Bulan</option>
+                        <option value="9 bulan" {{ old('periode', $perawatan->periode) == '9 bulan' ? 'selected' : '' }}>9 Bulan</option>
+                        <option value="10 bulan" {{ old('periode', $perawatan->periode) == '10 bulan' ? 'selected' : '' }}>10 Bulan</option>
+                        <option value="11 bulan" {{ old('periode', $perawatan->periode) == '11 bulan' ? 'selected' : '' }}>11 Bulan</option>
+                        <option value="12 bulan" {{ old('periode', $perawatan->periode) == '12 bulan' ? 'selected' : '' }}>12 Bulan</option>
+                        <option value="tahunan" {{ old('periode', $perawatan->periode) == 'tahunan' ? 'selected' : '' }}>Tahunan</option>
+                    </select>
+                    @error('periode')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
 
-            <!-- Periode -->
-            <div class="mb-6">
-                <label for="periode" class="block text-sm font-medium text-slate-700 mb-2">
-                    Periode: mingguan/bulanan/2-12 bulan/tahunan <span class="text-red-500">*</span>
-                </label>
-                <select name="periode" id="periode" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('periode') border-red-500 @enderror">
-                    <option value="">-- Pilih Periode --</option>
-                    <option value="mingguan" {{ old('periode', $perawatan->periode) == 'mingguan' ? 'selected' : '' }}>Mingguan</option>
-                    <option value="bulanan" {{ old('periode', $perawatan->periode) == 'bulanan' ? 'selected' : '' }}>Bulanan</option>
-                    <option value="2 bulan" {{ old('periode', $perawatan->periode) == '2 bulan' ? 'selected' : '' }}>2 Bulan</option>
-                    <option value="3 bulan" {{ old('periode', $perawatan->periode) == '3 bulan' ? 'selected' : '' }}>3 Bulan</option>
-                    <option value="4 bulan" {{ old('periode', $perawatan->periode) == '4 bulan' ? 'selected' : '' }}>4 Bulan</option>
-                    <option value="5 bulan" {{ old('periode', $perawatan->periode) == '5 bulan' ? 'selected' : '' }}>5 Bulan</option>
-                    <option value="6 bulan" {{ old('periode', $perawatan->periode) == '6 bulan' ? 'selected' : '' }}>6 Bulan</option>
-                    <option value="7 bulan" {{ old('periode', $perawatan->periode) == '7 bulan' ? 'selected' : '' }}>7 Bulan</option>
-                    <option value="8 bulan" {{ old('periode', $perawatan->periode) == '8 bulan' ? 'selected' : '' }}>8 Bulan</option>
-                    <option value="9 bulan" {{ old('periode', $perawatan->periode) == '9 bulan' ? 'selected' : '' }}>9 Bulan</option>
-                    <option value="10 bulan" {{ old('periode', $perawatan->periode) == '10 bulan' ? 'selected' : '' }}>10 Bulan</option>
-                    <option value="11 bulan" {{ old('periode', $perawatan->periode) == '11 bulan' ? 'selected' : '' }}>11 Bulan</option>
-                    <option value="12 bulan" {{ old('periode', $perawatan->periode) == '12 bulan' ? 'selected' : '' }}>12 Bulan</option>
-                    <option value="tahunan" {{ old('periode', $perawatan->periode) == 'tahunan' ? 'selected' : '' }}>Tahunan</option>
-                </select>
-                @error('periode')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <!-- Tanggal Mulai -->
-            <div class="mb-6">
-                <label for="tanggal_mulai" class="block text-sm font-medium text-slate-700 mb-2">
-                    Tanggal Mulai <span class="text-red-500">*</span>
-                </label>
-                <input type="date" name="tanggal_mulai" id="tanggal_mulai" value="{{ old('tanggal_mulai', $perawatan->tanggal_mulai->format('Y-m-d')) }}" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('tanggal_mulai') border-red-500 @enderror">
-                @error('tanggal_mulai')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
+                <!-- Tanggal Mulai -->
+                <div>
+                    <label for="tanggal_mulai" class="block text-sm font-medium text-slate-700 mb-2">
+                        Tanggal Mulai <span class="text-red-500">*</span>
+                    </label>
+                    <input type="date" name="tanggal_mulai" id="tanggal_mulai" value="{{ old('tanggal_mulai', $perawatan->tanggal_mulai->format('Y-m-d')) }}" required class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 @error('tanggal_mulai') border-red-500 @enderror">
+                    @error('tanggal_mulai')
+                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
             </div>
 
             <!-- Buttons -->
