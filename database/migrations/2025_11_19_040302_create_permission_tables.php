@@ -20,7 +20,7 @@ return new class extends Migration
          * PERMISSIONS (UUID)
          */
         Schema::create($tableNames['permissions'], static function (Blueprint $table) {
-            $table->uuid('id')->primary();
+            $table->bigIncrements('id');
             $table->string('name');
             $table->string('guard_name');
             $table->timestamps();
@@ -32,7 +32,7 @@ return new class extends Migration
          * ROLES (UUID)
          */
         Schema::create($tableNames['roles'], static function (Blueprint $table) use ($teams, $columnNames) {
-            $table->uuid('id')->primary();
+            $table->bigIncrements('id');
 
             if ($teams || config('permission.testing')) {
                 $table->uuid($columnNames['team_foreign_key'])->nullable();
@@ -54,10 +54,10 @@ return new class extends Migration
          * model_has_permissions (UUID)
          */
         Schema::create($tableNames['model_has_permissions'], static function (Blueprint $table) use ($tableNames, $columnNames, $pivotPermission, $teams) {
-            $table->uuid($pivotPermission);
+            $table->unsignedBigInteger($pivotPermission);
 
             $table->string('model_type');
-            $table->uuid($columnNames['model_morph_key']);
+            $table->unsignedBigInteger($columnNames['model_morph_key']);
 
             $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_permissions_model_id_model_type_index');
 
@@ -89,10 +89,10 @@ return new class extends Migration
          * model_has_roles (UUID)
          */
         Schema::create($tableNames['model_has_roles'], static function (Blueprint $table) use ($tableNames, $columnNames, $pivotRole, $teams) {
-            $table->uuid($pivotRole);
+            $table->unsignedBigInteger($pivotRole);
 
             $table->string('model_type');
-            $table->uuid($columnNames['model_morph_key']);
+            $table->unsignedBigInteger($columnNames['model_morph_key']);
 
             $table->index([$columnNames['model_morph_key'], 'model_type'], 'model_has_roles_model_id_model_type_index');
 
@@ -124,8 +124,8 @@ return new class extends Migration
          * role_has_permissions (UUID)
          */
         Schema::create($tableNames['role_has_permissions'], static function (Blueprint $table) use ($tableNames, $pivotRole, $pivotPermission) {
-            $table->uuid($pivotPermission);
-            $table->uuid($pivotRole);
+            $table->unsignedBigInteger($pivotPermission);
+            $table->unsignedBigInteger($pivotRole);
 
             $table->foreign($pivotPermission)
                 ->references('id')
