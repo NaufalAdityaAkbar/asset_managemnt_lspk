@@ -20,16 +20,31 @@ class SuperAdminController extends Controller
         return view('superadmin.gedung.index', compact('admins'));
     }
 
+    public function createGedung()
+    {
+        return view('superadmin.gedung.create');
+    }
+
     public function indexAtk()
     {
         $admins = User::role('admin-atk')->get();
         return view('superadmin.atk.index', compact('admins'));
     }
 
+    public function createAtk()
+    {
+        return view('superadmin.atk.create');
+    }
+
     public function indexBmn()
     {
         $admins = User::role('admin-bmn')->get();
         return view('superadmin.bmn.index', compact('admins'));
+    }
+
+    public function createBmn()
+    {
+        return view('superadmin.bmn.create');
     }
 
     public function storeAdmin(Request $request)
@@ -49,7 +64,15 @@ class SuperAdminController extends Controller
 
         $user->assignRole($request->role);
 
-        return back()->with('success', 'Admin berhasil ditambahkan.');
+        // Redirect based on role
+        $redirectRoutes = [
+            'admin-gedung' => 'superadmin.gedung.index',
+            'admin-atk' => 'superadmin.atk.index',
+            'admin-bmn' => 'superadmin.bmn.index',
+        ];
+
+        $route = $redirectRoutes[$request->role] ?? 'superadmin.dashboard';
+        return redirect()->route($route)->with('success', 'Admin berhasil ditambahkan.');
     }
     
     public function destroyAdmin(User $user)

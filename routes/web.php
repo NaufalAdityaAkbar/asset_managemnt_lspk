@@ -23,12 +23,15 @@ Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('supe
     
     // Gedung
     Route::get('/gedung', [App\Http\Controllers\SuperAdminController::class, 'indexGedung'])->name('gedung.index');
+    Route::get('/gedung/create', [App\Http\Controllers\SuperAdminController::class, 'createGedung'])->name('gedung.create');
     
     // ATK
     Route::get('/atk', [App\Http\Controllers\SuperAdminController::class, 'indexAtk'])->name('atk.index');
+    Route::get('/atk/create', [App\Http\Controllers\SuperAdminController::class, 'createAtk'])->name('atk.create');
     
     // BMN
     Route::get('/bmn', [App\Http\Controllers\SuperAdminController::class, 'indexBmn'])->name('bmn.index');
+    Route::get('/bmn/create', [App\Http\Controllers\SuperAdminController::class, 'createBmn'])->name('bmn.create');
     
     // Admin Management Actions
     Route::post('/admin', [App\Http\Controllers\SuperAdminController::class, 'storeAdmin'])->name('admin.store');
