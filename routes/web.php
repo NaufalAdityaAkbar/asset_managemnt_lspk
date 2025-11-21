@@ -37,3 +37,16 @@ Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('supe
     Route::post('/admin', [App\Http\Controllers\SuperAdminController::class, 'storeAdmin'])->name('admin.store');
     Route::delete('/admin/{user}', [App\Http\Controllers\SuperAdminController::class, 'destroyAdmin'])->name('admin.destroy');
 });
+
+// Admin Gedung Routes
+Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung.')->group(function () {
+    Route::get('/dashboard', [App\Http\Controllers\GedungController::class, 'dashboard'])->name('dashboard');
+    
+    // Pendataan Aset
+    Route::get('/aset', [App\Http\Controllers\GedungController::class, 'indexAset'])->name('aset.index');
+    Route::get('/aset/create', [App\Http\Controllers\GedungController::class, 'createAset'])->name('aset.create');
+    Route::post('/aset', [App\Http\Controllers\GedungController::class, 'storeAset'])->name('aset.store');
+    Route::get('/aset/{aset}/edit', [App\Http\Controllers\GedungController::class, 'editAset'])->name('aset.edit');
+    Route::put('/aset/{aset}', [App\Http\Controllers\GedungController::class, 'updateAset'])->name('aset.update');
+    Route::delete('/aset/{aset}', [App\Http\Controllers\GedungController::class, 'destroyAset'])->name('aset.destroy');
+});

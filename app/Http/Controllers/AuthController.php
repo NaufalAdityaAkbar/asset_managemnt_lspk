@@ -27,6 +27,10 @@ class AuthController extends Controller
                 return redirect()->route('superadmin.dashboard');
             }
 
+            if (auth()->user()->hasRole('admin-gedung')) {
+                return redirect()->route('gedung.dashboard');
+            }
+
             // Default redirect if no specific role match found (or add other role checks here)
             return redirect()->intended('/');
         }
