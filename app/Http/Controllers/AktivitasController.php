@@ -147,6 +147,44 @@ class AktivitasController extends Controller
                 ->get(),
         ];
 
+        // Get activities due within 1 day (24 hours)
+        $dueSoon = JadwalAktivitas::with('aktivitasPerawatan.asetGedung')
+            ->where('status', '!=', 'selesai')
+            ->whereBetween('tanggal_jatuh_tempo', [
+                Carbon::now(),
+                Carbon::now()->addDay()
+            ])
+            ->orderBy('tanggal_jatuh_tempo', 'asc')
+            ->get()
+            ->map(function ($jadwal) {
+                return [
+                    'id' => $jadwal->id,
+                    'aktivitas_1' => $jadwal->aktivitasPerawatan->aktivitas_1,
+                    'aset_nama' => $jadwal->aktivitasPerawatan->asetGedung->nama_aset ?? 'N/A',
+                    'tanggal_jatuh_tempo' => $jadwal->tanggal_jatuh_tempo->format('d M Y'),
+                    'time_remaining' => $jadwal->tanggal_jatuh_tempo->diffForHumans(),
+                ];
+            });
+
+        // Get overdue activities
+        $overdueList = JadwalAktivitas::with('aktivitasPerawatan.asetGedung')
+            ->where('status', '!=', 'selesai')
+            ->where('tanggal_jatuh_tempo', '<', Carbon::now())
+            ->orderBy('tanggal_jatuh_tempo', 'asc')
+            ->get()
+            ->map(function ($jadwal) {
+                return [
+                    'id' => $jadwal->id,
+                    'aktivitas_1' => $jadwal->aktivitasPerawatan->aktivitas_1,
+                    'aset_nama' => $jadwal->aktivitasPerawatan->asetGedung->nama_aset ?? 'N/A',
+                    'tanggal_jatuh_tempo' => $jadwal->tanggal_jatuh_tempo->format('d M Y'),
+                    'time_remaining' => $jadwal->tanggal_jatuh_tempo->diffForHumans(),
+                ];
+            });
+
+        $data['due_soon'] = $dueSoon;
+        $data['overdue_list'] = $overdueList;
+
         return response()->json($data);
     }
 }

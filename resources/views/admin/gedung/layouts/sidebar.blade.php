@@ -52,7 +52,7 @@
         </a>
 
         <!-- List Aktivitas Status Widget -->
-        <div class="px-4 py-3 bg-slate-50 rounded-lg border border-slate-200 mt-3">
+        {{-- <div class="px-4 py-3 bg-slate-50 rounded-lg border border-slate-200 mt-3">
             <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-3">Status Jadwal</div>
             <div id="aktivitas-widget" class="space-y-2">
                 <div class="flex justify-between items-center text-xs">
@@ -78,7 +78,7 @@
                     <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded widget-near-due">0</span>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
 
         <!-- Spacer -->

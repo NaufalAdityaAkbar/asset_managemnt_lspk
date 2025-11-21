@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         body { font-family: 'Inter', sans-serif; }
     </style>
@@ -104,8 +105,75 @@
                     document.querySelector('.widget-selesai').textContent = data.selesai || 0;
                     document.querySelector('.widget-overdue').textContent = data.overdue || 0;
                     document.querySelector('.widget-near-due').textContent = data.near_due || 0;
+                    
+                    // Show popup notifications for activities due within 1 day
+                    if (data.due_soon && data.due_soon.length > 0) {
+                        showDueSoonNotifications(data.due_soon);
+                    }
+                    
+                    // Show popup for overdue activities
+                    if (data.overdue_list && data.overdue_list.length > 0) {
+                        showOverdueNotifications(data.overdue_list);
+                    }
                 })
                 .catch(error => console.error('Error loading widget:', error));
+        }
+
+        // Show notifications for activities due within 1 day
+        function showDueSoonNotifications(activities) {
+            if (activities.length === 0) return;
+            
+            const activity = activities[0];
+            Swal.fire({
+                title: '⏰ Reminder: Jadwal Segera Jatuh Tempo',
+                html: `<div class="text-left text-sm">
+                    <p class="mb-2"><strong>Aktivitas:</strong> ${activity.aktivitas_1}</p>
+                    <p class="mb-2"><strong>Aset:</strong> ${activity.aset_nama}</p>
+                    <p class="mb-2"><strong>Jatuh Tempo:</strong> <span class="text-orange-600 font-semibold">${activity.tanggal_jatuh_tempo}</span></p>
+                    <p class="text-yellow-600 font-semibold">${activity.time_remaining}</p>
+                </div>`,
+                icon: 'warning',
+                iconColor: '#f59e0b',
+                confirmButtonText: 'Lihat Detail',
+                confirmButtonColor: '#3b82f6',
+                allowOutsideClick: false,
+                didClose: () => {
+                    // Don't show this notification again for 1 hour
+                    localStorage.setItem('last_notification_time', Date.now());
+                }
+            }).then(result => {
+                if (result.isConfirmed) {
+                    window.location.href = '/gedung/aktivitas/' + activity.id;
+                }
+            });
+        }
+
+        // Show notifications for overdue activities
+        function showOverdueNotifications(activities) {
+            if (activities.length === 0) return;
+            
+            const activity = activities[0];
+            Swal.fire({
+                title: '🚨 Alert: Jadwal Sudah Terlewat!',
+                html: `<div class="text-left text-sm">
+                    <p class="mb-2"><strong>Aktivitas:</strong> ${activity.aktivitas_1}</p>
+                    <p class="mb-2"><strong>Aset:</strong> ${activity.aset_nama}</p>
+                    <p class="mb-2"><strong>Jatuh Tempo:</strong> <span class="text-red-600 font-semibold">${activity.tanggal_jatuh_tempo}</span></p>
+                    <p class="text-red-600 font-semibold">${activity.time_remaining}</p>
+                </div>`,
+                icon: 'error',
+                iconColor: '#ef4444',
+                confirmButtonText: 'Lihat Detail',
+                confirmButtonColor: '#dc2626',
+                allowOutsideClick: false,
+                didClose: () => {
+                    localStorage.setItem('last_notification_time', Date.now());
+                }
+            }).then(result => {
+                if (result.isConfirmed) {
+                    window.location.href = '/gedung/aktivitas/' + activity.id;
+                }
+            });
         }
 
         // Load on page load and refresh every 30 seconds

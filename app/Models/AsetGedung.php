@@ -19,6 +19,14 @@ class AsetGedung extends Model
         'manual_book',
         'foto_aset',
     ];
+    
+    /**
+     * Relasi dengan AktivitasPerawatan
+     */
+    public function aktivitasPerawatan()
+    {
+        return $this->hasMany(AktivitasPerawatan::class, 'aset_gedung_id');
+    }
 
     /**
      * Generate a unique serial number

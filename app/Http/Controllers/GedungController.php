@@ -5,13 +5,83 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\AsetGedung;
 use App\Models\AktivitasPerawatan;
+use App\Models\JadwalAktivitas;
 use Illuminate\Support\Facades\Storage;
+use Carbon\Carbon;
 
 class GedungController extends Controller
 {
     public function dashboard()
     {
-        return view('admin.gedung.dashboard');
+        // Get schedule status counts
+        $scheduleStats = [
+            'pending' => JadwalAktivitas::where('status', 'pending')->count(),
+            'proses' => JadwalAktivitas::where('status', 'proses')->count(),
+            'selesai' => JadwalAktivitas::where('status', 'selesai')->count(),
+            'overdue' => JadwalAktivitas::where('status', '!=', 'selesai')
+                ->where('tanggal_jatuh_tempo', '<', Carbon::now())
+                ->count(),
+            'near_due' => JadwalAktivitas::where('status', '!=', 'selesai')
+                ->whereBetween('tanggal_jatuh_tempo', [
+                    Carbon::now(),
+                    Carbon::now()->addDays(3)
+                ])
+                ->count(),
+        ];
+
+        // Get buildings list
+        $buildings = AsetGedung::distinct('lokasi_aset')
+            ->select('lokasi_aset')
+            ->get()
+            ->map(function ($item) {
+                return $item->lokasi_aset;
+            });
+
+        // Get total count statistics
+        $totalBuildings = $buildings->count() ?: 1;
+        $totalRuangan = AsetGedung::count();
+        $totalFasilitas = AsetGedung::count();
+
+        // Get recent activities (last 5)
+        $recentActivities = JadwalAktivitas::with('aktivitasPerawatan.asetGedung')
+            ->whereNotIn('status', ['selesai'])
+            ->orderBy('tanggal_jatuh_tempo', 'asc')
+            ->limit(5)
+            ->get()
+            ->map(function ($jadwal) {
+                return [
+                    'nama' => $jadwal->aktivitasPerawatan->aktivitas_1,
+                    'deskripsi' => $jadwal->aktivitasPerawatan->asetGedung->nama_aset ?? 'N/A',
+                    'waktu' => $jadwal->tanggal_jatuh_tempo->diffForHumans(),
+                ];
+            });
+
+        // Get building list with status
+        $buildingList = AsetGedung::distinct('lokasi_aset')
+            ->select('lokasi_aset')
+            ->get()
+            ->map(function ($item) {
+                $location = $item->lokasi_aset;
+                $count = AsetGedung::where('lokasi_aset', $location)->count();
+                
+                // Check if any maintenance is in progress at this location
+                $hasProses = AktivitasPerawatan::whereHas('asetGedung', function ($q) use ($location) {
+                    $q->where('lokasi_aset', $location);
+                })->whereHas('jadwalAktivitas', function ($q) {
+                    $q->where('status', 'proses');
+                })->exists();
+
+                return [
+                    'nama' => $location,
+                    'alamat' => $location,
+                    'jumlah_aset' => $count,
+                    'status' => $hasProses ? 'Renovasi' : 'Aktif',
+                    'status_color' => $hasProses ? 'amber' : 'green',
+                ];
+            })
+            ->take(4);
+
+        return view('admin.gedung.dashboard', compact('scheduleStats', 'totalBuildings', 'totalRuangan', 'totalFasilitas', 'buildingList', 'recentActivities'));
     }
 
     // Pendataan Aset
