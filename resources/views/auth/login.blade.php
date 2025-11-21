@@ -42,6 +42,22 @@
             <!-- Form -->
             <form method="POST" action="{{ route('login') }}" class="space-y-6">
                 @csrf
+                
+                @if ($errors->any())
+                    <div class="p-4 rounded-lg bg-red-50 border border-red-200 flex gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c.866 1.5 2.54 2.748 4.5 2.748 2.668 0 4.904-1.884 5.387-4.357m0-3.016c-.02-.115-.04-.233-.063-.352A4.5 4.5 0 0010.5 3c-2.485 0-4.618 1.355-5.387 3.375m0 3.016h-.003m.003 0a8.997 8.997 0 013.052-5.396m0 0A9.01 9.01 0 0110.5 3c3.6 0 6.79 2.342 7.843 5.647m-2.633 7.671A9.001 9.001 0 0110.5 21c-4.595 0-8.43-3.343-8.98-7.724" />
+                            </svg>
+                        <div class="text-sm text-red-800">
+                            <p class="font-medium mb-2">Login gagal. Silakan periksa kembali:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </div>
+                @endif
 
                 <!-- Email Address -->
                 <div class="space-y-2">
@@ -53,9 +69,18 @@
                             </svg>
                         </div>
                         <input id="email" type="email" name="email" required autofocus autocomplete="username" 
-                            class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 sm:text-sm bg-slate-50/50 hover:bg-white"
-                            placeholder="nama@lpsk.go.id">
+                            class="block w-full pl-10 pr-3 py-2.5 border @error('email') border-red-500 @else border-slate-200 @enderror rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 @error('email') focus:ring-red-500/20 focus:border-red-500 @else focus:ring-blue-500/20 focus:border-blue-500 @enderror transition-all duration-200 sm:text-sm bg-slate-50/50 hover:bg-white"
+                            placeholder="nama@lpsk.go.id"
+                            value="{{ old('email') }}">
                     </div>
+                    @error('email')
+                        <p class="text-sm text-red-600 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                            </svg>
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
 
                 <!-- Password -->
@@ -70,15 +95,23 @@
                             </svg>
                         </div>
                         <input id="password" type="password" name="password" required autocomplete="current-password"
-                            class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all duration-200 sm:text-sm bg-slate-50/50 hover:bg-white"
+                            class="block w-full pl-10 pr-3 py-2.5 border @error('password') border-red-500 @else border-slate-200 @enderror rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 @error('password') focus:ring-red-500/20 focus:border-red-500 @else focus:ring-blue-500/20 focus:border-blue-500 @enderror transition-all duration-200 sm:text-sm bg-slate-50/50 hover:bg-white"
                             placeholder="••••••••">
                     </div>
+                    @error('password')
+                        <p class="text-sm text-red-600 flex items-center gap-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                            </svg>
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
 
                 <!-- Remember Me & Forgot Password -->
                 <div class="flex items-center justify-between">
                     <div class="flex items-center">
-                        <input id="remember_me" type="checkbox" name="remember" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded transition-colors">
+                        <input id="remember_me" type="checkbox" name="remember" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded transition-colors" @if(old('remember')) checked @endif>
                         <label for="remember_me" class="ml-2 block text-sm text-slate-600">Ingat saya</label>
                     </div>
                     <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors">Lupa password?</a>

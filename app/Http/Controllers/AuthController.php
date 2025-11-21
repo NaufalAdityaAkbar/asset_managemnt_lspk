@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,11 +24,13 @@ class AuthController extends Controller
             $request->session()->regenerate();
 
             // Redirect based on role
-            if (auth()->user()->hasRole('superadmin')) {
+            /** @var User $user */
+            $user = Auth::user();
+            if ($user->hasRole('superadmin')) {
                 return redirect()->route('superadmin.dashboard');
             }
 
-            if (auth()->user()->hasRole('admin-gedung')) {
+            if ($user->hasRole('admin-gedung')) {
                 return redirect()->route('gedung.dashboard');
             }
 
@@ -36,7 +39,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'email' => 'Email atau password salah',
         ])->onlyInput('email');
     }
 }
