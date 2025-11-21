@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\AsetGedung;
+use App\Models\AktivitasPerawatan;
 use Illuminate\Support\Facades\Storage;
 
 class GedungController extends Controller
@@ -14,10 +15,27 @@ class GedungController extends Controller
     }
 
     // Pendataan Aset
-    public function indexAset()
+    public function indexAset(Request $request)
     {
-        $asets = AsetGedung::latest()->paginate(10);
-        return view('admin.gedung.aset.index', compact('asets'));
+        $query = AsetGedung::query();
+
+        // Filter by location
+        if ($request->filled('lokasi')) {
+            $query->where('lokasi_aset', $request->lokasi);
+        }
+
+        // Filter by category
+        if ($request->filled('kategori')) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $asets = $query->latest()->paginate(10)->withQueryString();
+        
+        // Get unique locations and categories for filter dropdowns
+        $locations = AsetGedung::distinct()->pluck('lokasi_aset')->filter();
+        $categories = ['A', 'B', 'C'];
+
+        return view('admin.gedung.aset.index', compact('asets', 'locations', 'categories'));
     }
 
     public function createAset()
@@ -111,5 +129,61 @@ class GedungController extends Controller
         $aset->delete();
 
         return redirect()->route('gedung.aset.index')->with('success', 'Aset berhasil dihapus.');
+    }
+
+    // Aktivitas Perawatan
+    public function indexPerawatan()
+    {
+        $perawatans = AktivitasPerawatan::with('asetGedung')->latest()->paginate(10);
+        return view('admin.gedung.perawatan.index', compact('perawatans'));
+    }
+
+    public function createPerawatan()
+    {
+        $asets = AsetGedung::all();
+        return view('admin.gedung.perawatan.create', compact('asets'));
+    }
+
+    public function storePerawatan(Request $request)
+    {
+        $validated = $request->validate([
+            'aset_gedung_id' => 'required|exists:aset_gedungs,id',
+            'aktivitas_1' => 'required|string|max:255',
+            'aktivitas_2' => 'nullable|string|max:255',
+            'periode' => 'required|string|max:255',
+            'tanggal_mulai' => 'required|date',
+        ]);
+
+        AktivitasPerawatan::create($validated);
+
+        return redirect()->route('gedung.perawatan.index')->with('success', 'Aktivitas perawatan berhasil ditambahkan.');
+    }
+
+    public function editPerawatan(AktivitasPerawatan $perawatan)
+    {
+        $asets = AsetGedung::all();
+        return view('admin.gedung.perawatan.edit', compact('perawatan', 'asets'));
+    }
+
+    public function updatePerawatan(Request $request, AktivitasPerawatan $perawatan)
+    {
+        $validated = $request->validate([
+            'aset_gedung_id' => 'required|exists:aset_gedungs,id',
+            'aktivitas_1' => 'required|string|max:255',
+            'aktivitas_2' => 'nullable|string|max:255',
+            'periode' => 'required|string|max:255',
+            'tanggal_mulai' => 'required|date',
+        ]);
+
+        $perawatan->update($validated);
+
+        return redirect()->route('gedung.perawatan.index')->with('success', 'Aktivitas perawatan berhasil diperbarui.');
+    }
+
+    public function destroyPerawatan(AktivitasPerawatan $perawatan)
+    {
+        $perawatan->delete();
+
+        return redirect()->route('gedung.perawatan.index')->with('success', 'Aktivitas perawatan berhasil dihapus.');
     }
 }

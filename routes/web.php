@@ -49,4 +49,12 @@ Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung
     Route::get('/aset/{aset}/edit', [App\Http\Controllers\GedungController::class, 'editAset'])->name('aset.edit');
     Route::put('/aset/{aset}', [App\Http\Controllers\GedungController::class, 'updateAset'])->name('aset.update');
     Route::delete('/aset/{aset}', [App\Http\Controllers\GedungController::class, 'destroyAset'])->name('aset.destroy');
+    
+    // Aktivitas Perawatan
+    Route::get('/perawatan', [App\Http\Controllers\GedungController::class, 'indexPerawatan'])->name('perawatan.index');
+    Route::get('/perawatan/create', [App\Http\Controllers\GedungController::class, 'createPerawatan'])->name('perawatan.create');
+    Route::post('/perawatan', [App\Http\Controllers\GedungController::class, 'storePerawatan'])->name('perawatan.store');
+    Route::get('/perawatan/{perawatan}/edit', [App\Http\Controllers\GedungController::class, 'editPerawatan'])->name('perawatan.edit');
+    Route::put('/perawatan/{perawatan}', [App\Http\Controllers\GedungController::class, 'updatePerawatan'])->name('perawatan.update');
+    Route::delete('/perawatan/{perawatan}', [App\Http\Controllers\GedungController::class, 'destroyPerawatan'])->name('perawatan.destroy');
 });
