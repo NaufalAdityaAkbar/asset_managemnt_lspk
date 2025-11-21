@@ -11,12 +11,7 @@ Route::get('/', function () {
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::post('/logout', function () {
-    auth()->logout();
-    request()->session()->invalidate();
-    request()->session()->regenerateToken();
-    return redirect('/');
-})->name('logout');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('superadmin.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\SuperAdminController::class, 'dashboard'])->name('dashboard');
@@ -41,6 +36,15 @@ Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('supe
 // Admin Gedung Routes
 Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\GedungController::class, 'dashboard'])->name('dashboard');
+    
+    // Aktivitas & Jadwal
+    Route::get('/aktivitas', [App\Http\Controllers\AktivitasController::class, 'index'])->name('aktivitas.index');
+    Route::get('/aktivitas/{jadwal}', [App\Http\Controllers\AktivitasController::class, 'show'])->name('aktivitas.show');
+    Route::put('/aktivitas/{jadwal}/status', [App\Http\Controllers\AktivitasController::class, 'updateStatus'])->name('aktivitas.updateStatus');
+    Route::get('/aktivitas/filter/status', [App\Http\Controllers\AktivitasController::class, 'filterByStatus'])->name('aktivitas.filterByStatus');
+    Route::get('/aktivitas/near-due-date', [App\Http\Controllers\AktivitasController::class, 'nearDueDate'])->name('aktivitas.nearDueDate');
+    Route::get('/aktivitas/overdue', [App\Http\Controllers\AktivitasController::class, 'overdue'])->name('aktivitas.overdue');
+    Route::get('/api/aktivitas/sidebar', [App\Http\Controllers\AktivitasController::class, 'getSidebarData'])->name('aktivitas.sidebarData');
     
     // Pendataan Aset
     Route::get('/aset', [App\Http\Controllers\GedungController::class, 'indexAset'])->name('aset.index');

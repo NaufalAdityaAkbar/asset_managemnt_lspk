@@ -22,4 +22,9 @@ class AktivitasPerawatan extends Model
     {
         return $this->belongsTo(AsetGedung::class);
     }
+
+    public function jadwalAktivitas()
+    {
+        return $this->hasMany(JadwalAktivitas::class);
+    }
 }

@@ -40,6 +40,46 @@
             Aktivitas Perawatan
         </a>
 
+        <!-- List Aktivitas -->
+        <a href="{{ route('gedung.aktivitas.index') }}" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-colors {{ request()->routeIs('gedung.aktivitas.*') ? 'bg-blue-50 text-blue-600' : 'text-slate-600 hover:bg-slate-50' }}">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2-11a1 1 0 100-2 1 1 0 000 2z" />
+            </svg>
+            <div class="flex-1">
+                <div>List Aktivitas</div>
+            </div>
+        </a>
+
+        <!-- List Aktivitas Status Widget -->
+        <div class="px-4 py-3 bg-slate-50 rounded-lg border border-slate-200 mt-3">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wide mb-3">Status Jadwal</div>
+            <div id="aktivitas-widget" class="space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-600">Pending</span>
+                    <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded font-semibold widget-pending">0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-600">Proses</span>
+                    <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded font-semibold widget-proses">0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-600">Selesai</span>
+                    <span class="px-2 py-1 bg-green-100 text-green-700 rounded font-semibold widget-selesai">0</span>
+                </div>
+                <div class="border-t border-slate-300 pt-2 mt-2">
+                    <div class="flex justify-between items-center text-xs font-semibold">
+                        <span class="text-red-600">Terlewat</span>
+                        <span class="px-2 py-1 bg-red-100 text-red-700 rounded widget-overdue">0</span>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center text-xs font-semibold">
+                    <span class="text-yellow-600">Mendekati</span>
+                    <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded widget-near-due">0</span>
+                </div>
+            </div>
+        </div>
+
 
         <!-- Spacer -->
         <div class="pt-4"></div>

@@ -93,6 +93,24 @@
                 sidebar.classList.toggle('-translate-x-full');
             });
         }
+
+        // Load aktivitas widget data
+        function loadAktivitasWidget() {
+            fetch('{{ route("gedung.aktivitas.sidebarData") }}')
+                .then(response => response.json())
+                .then(data => {
+                    document.querySelector('.widget-pending').textContent = data.pending || 0;
+                    document.querySelector('.widget-proses').textContent = data.proses || 0;
+                    document.querySelector('.widget-selesai').textContent = data.selesai || 0;
+                    document.querySelector('.widget-overdue').textContent = data.overdue || 0;
+                    document.querySelector('.widget-near-due').textContent = data.near_due || 0;
+                })
+                .catch(error => console.error('Error loading widget:', error));
+        }
+
+        // Load on page load and refresh every 30 seconds
+        loadAktivitasWidget();
+        setInterval(loadAktivitasWidget, 30000);
     </script>
 </body>
 </html>
