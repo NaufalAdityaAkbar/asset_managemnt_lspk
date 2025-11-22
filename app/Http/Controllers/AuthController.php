@@ -34,8 +34,13 @@ class AuthController extends Controller
                 return redirect()->route('gedung.dashboard');
             }
 
+<<<<<<< HEAD
             if ($user->hasRole('karyawan-gedung')) {
                 return redirect()->route('karyawan.gedung.dashboard');
+=======
+            if ($user->hasRole('admin-atk')) {
+                return redirect()->route('atk.dashboard');
+>>>>>>> b93b577 (feat(atk): add ATK module (dashboard, master barang, master jenis, migrations, routes, controllers) and modern UI updates)
             }
 
             // Default redirect if no specific role match found (or add other role checks here)

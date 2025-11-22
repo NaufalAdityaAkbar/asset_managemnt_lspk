@@ -66,6 +66,7 @@ Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung
     Route::delete('/perawatan/{perawatan}', [App\Http\Controllers\GedungController::class, 'destroyPerawatan'])->name('perawatan.destroy');
 });
 
+<<<<<<< HEAD
 // Karyawan Gedung Routes (Untuk INPUT data teknis)
 Route::middleware(['auth', 'role:karyawan-gedung'])->prefix('karyawan/gedung')->name('karyawan.gedung.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\KaryawanGedungController::class, 'dashboard'])->name('dashboard');
@@ -76,3 +77,22 @@ Route::middleware(['auth', 'role:karyawan-gedung'])->prefix('karyawan/gedung')->
     Route::post('/aktivitas/{jadwal}/start', [App\Http\Controllers\KaryawanGedungController::class, 'startWork'])->name('aktivitas.start');
     Route::put('/aktivitas/{jadwal}/technical', [App\Http\Controllers\KaryawanGedungController::class, 'updateTechnicalData'])->name('aktivitas.updateTechnical');
 });
+=======
+// Admin ATK Routes
+Route::middleware(['auth', 'role:admin-atk'])->prefix('atk')->name('atk.')->group(function () {
+    Route::get('/dashboard', [App\Http\Controllers\AtkController::class, 'dashboard'])->name('dashboard');
+    Route::get('/master', [App\Http\Controllers\Atk_MasterController::class, 'index'])->name('master.index');
+    Route::get('/master/create', [App\Http\Controllers\Atk_MasterController::class, 'create'])->name('master.create');
+    Route::post('/master', [App\Http\Controllers\Atk_MasterController::class, 'store'])->name('master.store');
+    Route::get('/master/{id}/edit', [App\Http\Controllers\Atk_MasterController::class, 'edit'])->name('master.edit');
+    Route::put('/master/{id}', [App\Http\Controllers\Atk_MasterController::class, 'update'])->name('master.update');
+    Route::delete('/master/{id}', [App\Http\Controllers\Atk_MasterController::class, 'destroy'])->name('master.destroy');
+
+    Route::get('/jenis', [App\Http\Controllers\Atk_ItemTypeController::class, 'index'])->name('jenis.index');
+    Route::get('/jenis/create', [App\Http\Controllers\Atk_ItemTypeController::class, 'create'])->name('jenis.create');
+    Route::post('/jenis', [App\Http\Controllers\Atk_ItemTypeController::class, 'store'])->name('jenis.store');
+    Route::get('/jenis/{id}/edit', [App\Http\Controllers\Atk_ItemTypeController::class, 'edit'])->name('jenis.edit');
+    Route::put('/jenis/{id}', [App\Http\Controllers\Atk_ItemTypeController::class, 'update'])->name('jenis.update');
+    Route::delete('/jenis/{id}', [App\Http\Controllers\Atk_ItemTypeController::class, 'destroy'])->name('jenis.destroy');
+});
+>>>>>>> b93b577 (feat(atk): add ATK module (dashboard, master barang, master jenis, migrations, routes, controllers) and modern UI updates)
