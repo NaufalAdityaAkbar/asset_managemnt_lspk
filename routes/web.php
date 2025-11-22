@@ -66,7 +66,6 @@ Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung
     Route::delete('/perawatan/{perawatan}', [App\Http\Controllers\GedungController::class, 'destroyPerawatan'])->name('perawatan.destroy');
 });
 
-<<<<<<< HEAD
 // Karyawan Gedung Routes (Untuk INPUT data teknis)
 Route::middleware(['auth', 'role:karyawan-gedung'])->prefix('karyawan/gedung')->name('karyawan.gedung.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\KaryawanGedungController::class, 'dashboard'])->name('dashboard');
@@ -77,7 +76,7 @@ Route::middleware(['auth', 'role:karyawan-gedung'])->prefix('karyawan/gedung')->
     Route::post('/aktivitas/{jadwal}/start', [App\Http\Controllers\KaryawanGedungController::class, 'startWork'])->name('aktivitas.start');
     Route::put('/aktivitas/{jadwal}/technical', [App\Http\Controllers\KaryawanGedungController::class, 'updateTechnicalData'])->name('aktivitas.updateTechnical');
 });
-=======
+
 // Admin ATK Routes
 Route::middleware(['auth', 'role:admin-atk'])->prefix('atk')->name('atk.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\AtkController::class, 'dashboard'])->name('dashboard');
@@ -95,4 +94,3 @@ Route::middleware(['auth', 'role:admin-atk'])->prefix('atk')->name('atk.')->grou
     Route::put('/jenis/{id}', [App\Http\Controllers\Atk_ItemTypeController::class, 'update'])->name('jenis.update');
     Route::delete('/jenis/{id}', [App\Http\Controllers\Atk_ItemTypeController::class, 'destroy'])->name('jenis.destroy');
 });
->>>>>>> b93b577 (feat(atk): add ATK module (dashboard, master barang, master jenis, migrations, routes, controllers) and modern UI updates)
