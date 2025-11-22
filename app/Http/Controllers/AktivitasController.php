@@ -69,6 +69,46 @@ class AktivitasController extends Controller
     }
 
     /**
+     * Approve data teknis dari karyawan
+     */
+    public function approveTechnicalData(JadwalAktivitas $jadwal)
+    {
+        // Validasi: harus ada data teknis
+        if (!$jadwal->catatan_teknis || !$jadwal->photo_before) {
+            return back()->with('error', 'Data teknis belum lengkap. Karyawan harus mengisi catatan teknis dan upload photo before.');
+        }
+
+        $jadwal->update([
+            'approval_status' => 'approved',
+            'approved_at' => now(),
+            'approved_by' => auth()->id(),
+            'rejection_reason' => null,
+        ]);
+
+        return back()->with('success', '✓ Data teknis berhasil di-approve!');
+    }
+
+    /**
+     * Reject data teknis dari karyawan
+     */
+    public function rejectTechnicalData(Request $request, JadwalAktivitas $jadwal)
+    {
+        $validated = $request->validate([
+            'rejection_reason' => 'required|string|max:500',
+        ]);
+
+        $jadwal->update([
+            'approval_status' => 'rejected',
+            'rejection_reason' => $validated['rejection_reason'],
+            'approved_at' => null,
+            'approved_by' => null,
+        ]);
+
+        return back()->with('success', 'Data teknis di-reject. Karyawan harus input ulang.');
+    }
+
+
+    /**
      * Filter jadwal berdasarkan status
      */
     public function filterByStatus(Request $request)

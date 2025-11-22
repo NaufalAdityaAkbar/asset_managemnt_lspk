@@ -34,6 +34,10 @@ class AuthController extends Controller
                 return redirect()->route('gedung.dashboard');
             }
 
+            if ($user->hasRole('karyawan-gedung')) {
+                return redirect()->route('karyawan.gedung.dashboard');
+            }
+
             // Default redirect if no specific role match found (or add other role checks here)
             return redirect()->intended('/');
         }

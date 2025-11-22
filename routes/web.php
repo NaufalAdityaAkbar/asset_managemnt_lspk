@@ -33,14 +33,17 @@ Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('supe
     Route::delete('/admin/{user}', [App\Http\Controllers\SuperAdminController::class, 'destroyAdmin'])->name('admin.destroy');
 });
 
-// Admin Gedung Routes
+// Admin Gedung Routes (READ-ONLY untuk report)
 Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung.')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\GedungController::class, 'dashboard'])->name('dashboard');
     
-    // Aktivitas & Jadwal
+    // Aktivitas & Jadwal (READ-ONLY)
     Route::get('/aktivitas', [App\Http\Controllers\AktivitasController::class, 'index'])->name('aktivitas.index');
     Route::get('/aktivitas/{jadwal}', [App\Http\Controllers\AktivitasController::class, 'show'])->name('aktivitas.show');
-    Route::put('/aktivitas/{jadwal}/status', [App\Http\Controllers\AktivitasController::class, 'updateStatus'])->name('aktivitas.updateStatus');
+    // REMOVED: updateStatus - admin tidak bisa update
+    // ADDED: Approve/Reject data teknis dari karyawan
+    Route::post('/aktivitas/{jadwal}/approve', [App\Http\Controllers\AktivitasController::class, 'approveTechnicalData'])->name('aktivitas.approve');
+    Route::post('/aktivitas/{jadwal}/reject', [App\Http\Controllers\AktivitasController::class, 'rejectTechnicalData'])->name('aktivitas.reject');
     Route::get('/aktivitas/filter/status', [App\Http\Controllers\AktivitasController::class, 'filterByStatus'])->name('aktivitas.filterByStatus');
     Route::get('/aktivitas/near-due-date', [App\Http\Controllers\AktivitasController::class, 'nearDueDate'])->name('aktivitas.nearDueDate');
     Route::get('/aktivitas/overdue', [App\Http\Controllers\AktivitasController::class, 'overdue'])->name('aktivitas.overdue');
@@ -61,4 +64,15 @@ Route::middleware(['auth', 'role:admin-gedung'])->prefix('gedung')->name('gedung
     Route::get('/perawatan/{perawatan}/edit', [App\Http\Controllers\GedungController::class, 'editPerawatan'])->name('perawatan.edit');
     Route::put('/perawatan/{perawatan}', [App\Http\Controllers\GedungController::class, 'updatePerawatan'])->name('perawatan.update');
     Route::delete('/perawatan/{perawatan}', [App\Http\Controllers\GedungController::class, 'destroyPerawatan'])->name('perawatan.destroy');
+});
+
+// Karyawan Gedung Routes (Untuk INPUT data teknis)
+Route::middleware(['auth', 'role:karyawan-gedung'])->prefix('karyawan/gedung')->name('karyawan.gedung.')->group(function () {
+    Route::get('/dashboard', [App\Http\Controllers\KaryawanGedungController::class, 'dashboard'])->name('dashboard');
+    
+    // Aktivitas - Input Data Teknis
+    Route::get('/aktivitas', [App\Http\Controllers\KaryawanGedungController::class, 'index'])->name('aktivitas.index');
+    Route::get('/aktivitas/{jadwal}', [App\Http\Controllers\KaryawanGedungController::class, 'show'])->name('aktivitas.show');
+    Route::post('/aktivitas/{jadwal}/start', [App\Http\Controllers\KaryawanGedungController::class, 'startWork'])->name('aktivitas.start');
+    Route::put('/aktivitas/{jadwal}/technical', [App\Http\Controllers\KaryawanGedungController::class, 'updateTechnicalData'])->name('aktivitas.updateTechnical');
 });

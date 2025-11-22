@@ -19,7 +19,7 @@
     </div>
 
     <!-- Filter Section -->
-    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
+    {{-- <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-6">
         <form method="GET" action="{{ route('gedung.aset.index') }}" class="flex flex-wrap items-end gap-4">
             <div class="flex-1 min-w-[200px]">
                 <label for="lokasi" class="block text-sm font-medium text-slate-700 mb-2">Lokasi</label>
@@ -60,12 +60,12 @@
                 </a>
             </div>
         </form>
-    </div>
+    </div> --}}
 
     <!-- Table -->
     <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full">
+            <table class="w-full" id="asetTable">
                 <thead class="bg-slate-50 border-b border-slate-200">
                     <tr>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Kode BMN</th>
@@ -75,8 +75,27 @@
                         <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Kategori</th>
                         <th class="px-6 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider">Aksi</th>
                     </tr>
+                    <!-- Filter Row -->
+                    <tr class="bg-white">
+                        <th class="px-6 py-2">
+                            <input type="text" id="filterKodeBmn" placeholder="Filter Kode BMN..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </th>
+                        <th class="px-6 py-2">
+                            <input type="text" id="filterNamaAset" placeholder="Filter Nama Aset..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </th>
+                        <th class="px-6 py-2">
+                            <input type="text" id="filterJenis" placeholder="Filter Jenis..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </th>
+                        <th class="px-6 py-2">
+                            <input type="text" id="filterLokasi" placeholder="Filter Lokasi..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </th>
+                        <th class="px-6 py-2">
+                            <input type="text" id="filterKategori" placeholder="Filter Kategori..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </th>
+                        <th class="px-6 py-2"></th>
+                    </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200">
+                <tbody class="divide-y divide-slate-200" id="asetTableBody">
                     @forelse($asets as $aset)
                         <tr class="hover:bg-slate-50 transition-colors">
                             <td class="px-6 py-4 text-sm font-medium text-slate-900">{{ $aset->kode_bmn }}</td>
@@ -145,3 +164,112 @@
         @endif
     </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get all filter inputs
+    const filterKodeBmn = document.getElementById('filterKodeBmn');
+    const filterNamaAset = document.getElementById('filterNamaAset');
+    const filterJenis = document.getElementById('filterJenis');
+    const filterLokasi = document.getElementById('filterLokasi');
+    const filterKategori = document.getElementById('filterKategori');
+    
+    const tableBody = document.getElementById('asetTableBody');
+    const rows = tableBody.getElementsByTagName('tr');
+    
+    // Function to filter table
+    function filterTable() {
+        const kodeBmnValue = filterKodeBmn.value.toLowerCase();
+        const namaAsetValue = filterNamaAset.value.toLowerCase();
+        const jenisValue = filterJenis.value.toLowerCase();
+        const lokasiValue = filterLokasi.value.toLowerCase();
+        const kategoriValue = filterKategori.value.toLowerCase();
+        
+        let visibleCount = 0;
+        
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const cells = row.getElementsByTagName('td');
+            
+            // Skip empty state row
+            if (cells.length === 0 || cells[0].getAttribute('colspan')) {
+                continue;
+            }
+            
+            // Get cell values
+            const kodeBmn = cells[0].textContent.toLowerCase();
+            const namaAset = cells[1].textContent.toLowerCase();
+            const jenis = cells[2].textContent.toLowerCase();
+            const lokasi = cells[3].textContent.toLowerCase();
+            const kategori = cells[4].textContent.toLowerCase();
+            
+            // Check if row matches all filters
+            const matchesKodeBmn = kodeBmn.includes(kodeBmnValue);
+            const matchesNamaAset = namaAset.includes(namaAsetValue);
+            const matchesJenis = jenis.includes(jenisValue);
+            const matchesLokasi = lokasi.includes(lokasiValue);
+            const matchesKategori = kategori.includes(kategoriValue);
+            
+            // Show/hide row based on all filters
+            if (matchesKodeBmn && matchesNamaAset && matchesJenis && matchesLokasi && matchesKategori) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        }
+        
+        // Show/hide empty state
+        updateEmptyState(visibleCount);
+    }
+    
+    // Function to update empty state
+    function updateEmptyState(visibleCount) {
+        let emptyRow = tableBody.querySelector('tr td[colspan]')?.parentElement;
+        
+        if (visibleCount === 0) {
+            // Show empty state if no rows visible
+            if (!emptyRow) {
+                emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = `
+                    <td colspan="6" class="px-6 py-12 text-center">
+                        <div class="flex flex-col items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-slate-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                            <p class="text-slate-500 font-medium">Tidak ada data yang sesuai dengan filter</p>
+                            <p class="text-slate-400 text-sm mt-1">Coba ubah kata kunci pencarian Anda</p>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(emptyRow);
+            }
+            emptyRow.style.display = '';
+        } else {
+            // Hide empty state if rows are visible
+            if (emptyRow) {
+                emptyRow.style.display = 'none';
+            }
+        }
+    }
+    
+    // Add event listeners to all filter inputs
+    filterKodeBmn.addEventListener('input', filterTable);
+    filterNamaAset.addEventListener('input', filterTable);
+    filterJenis.addEventListener('input', filterTable);
+    filterLokasi.addEventListener('input', filterTable);
+    filterKategori.addEventListener('input', filterTable);
+    
+    // Add clear button functionality for each input
+    [filterKodeBmn, filterNamaAset, filterJenis, filterLokasi, filterKategori].forEach(input => {
+        input.addEventListener('keyup', function(e) {
+            if (e.key === 'Escape') {
+                this.value = '';
+                filterTable();
+            }
+        });
+    });
+});
+</script>
+@endpush

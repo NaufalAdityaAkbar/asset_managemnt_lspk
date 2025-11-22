@@ -15,6 +15,14 @@ class JadwalAktivitas extends Model
         'catatan',
         'tanggal_selesai',
         'persentase_selesai',
+        'catatan_teknis',
+        'photo_before',
+        'photo_after',
+        'keterangan_sparepart',
+        'approval_status',
+        'rejection_reason',
+        'approved_at',
+        'approved_by',
     ];
 
     protected $casts = [

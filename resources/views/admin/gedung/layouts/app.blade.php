@@ -180,5 +180,7 @@
         loadAktivitasWidget();
         setInterval(loadAktivitasWidget, 30000);
     </script>
+    
+    @stack('scripts')
 </body>
 </html>
