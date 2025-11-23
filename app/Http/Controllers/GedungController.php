@@ -261,4 +261,75 @@ class GedungController extends Controller
 
         return redirect()->route('gedung.perawatan.index')->with('success', 'Aktivitas perawatan berhasil dihapus.');
     }
+
+    // Jadwal Aktivitas (Admin CRUD)
+    public function indexJadwal(Request $request)
+    {
+        $query = JadwalAktivitas::with('aktivitasPerawatan.asetGedung');
+
+        // Filter by status
+        if ($request->filled('status')) {
+            $query->where('status', $request->status);
+        }
+
+        // Filter by activity
+        if ($request->filled('aktivitas')) {
+            $query->whereHas('aktivitasPerawatan', function ($q) {
+                $q->where('aktivitas_1', 'like', '%' . request('aktivitas') . '%');
+            });
+        }
+
+        $jadwals = $query->latest()->paginate(10)->withQueryString();
+        
+        return view('admin.gedung.jadwal.index', compact('jadwals'));
+    }
+
+    public function createJadwal()
+    {
+        $perawatans = AktivitasPerawatan::with('asetGedung')->get();
+        return view('admin.gedung.jadwal.create', compact('perawatans'));
+    }
+
+    public function storeJadwal(Request $request)
+    {
+        $validated = $request->validate([
+            'aktivitas_perawatan_id' => 'required|exists:aktivitas_perawatans,id',
+            'tanggal_jadwal' => 'required|date|after:today',
+            'tanggal_jatuh_tempo' => 'required|date|after:tanggal_jadwal',
+            'status' => 'required|in:pending,proses,selesai',
+            'catatan' => 'nullable|string',
+        ]);
+
+        JadwalAktivitas::create($validated);
+
+        return redirect()->route('gedung.jadwal.index')->with('success', 'Jadwal aktivitas berhasil ditambahkan.');
+    }
+
+    public function editJadwal(JadwalAktivitas $jadwal)
+    {
+        $perawatans = AktivitasPerawatan::with('asetGedung')->get();
+        return view('admin.gedung.jadwal.edit', compact('jadwal', 'perawatans'));
+    }
+
+    public function updateJadwal(Request $request, JadwalAktivitas $jadwal)
+    {
+        $validated = $request->validate([
+            'aktivitas_perawatan_id' => 'required|exists:aktivitas_perawatans,id',
+            'tanggal_jadwal' => 'required|date',
+            'tanggal_jatuh_tempo' => 'required|date|after:tanggal_jadwal',
+            'status' => 'required|in:pending,proses,selesai',
+            'catatan' => 'nullable|string',
+        ]);
+
+        $jadwal->update($validated);
+
+        return redirect()->route('gedung.jadwal.index')->with('success', 'Jadwal aktivitas berhasil diperbarui.');
+    }
+
+    public function destroyJadwal(JadwalAktivitas $jadwal)
+    {
+        $jadwal->delete();
+
+        return redirect()->route('gedung.jadwal.index')->with('success', 'Jadwal aktivitas berhasil dihapus.');
+    }
 }

@@ -37,6 +37,14 @@ class JadwalAktivitas extends Model
     }
 
     /**
+     * Relationship dengan TindakLanjut
+     */
+    public function tindakLanjuts()
+    {
+        return $this->hasMany(TindakLanjut::class);
+    }
+
+    /**
      * Scope untuk mendapatkan jadwal yang jatuh tempo segera
      */
     public function scopeNearDueDate($query)

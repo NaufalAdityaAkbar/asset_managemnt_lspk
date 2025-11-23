@@ -21,10 +21,22 @@
         </div>
     @endif
 
+    <!-- Tabs Navigation -->
+    <div class="mb-6 border-b border-slate-200">
+        <div class="flex gap-8">
+            <button onclick="switchTab('data-teknis')" class="tab-btn px-4 py-3 font-semibold text-slate-900 border-b-2 border-blue-600 transition-colors" data-tab="data-teknis">
+                📝 Data Teknis
+            </button>
+            <button onclick="switchTab('tindakan-lanjutan')" class="tab-btn px-4 py-3 font-semibold text-slate-500 border-b-2 border-transparent hover:text-slate-700 transition-colors" data-tab="tindakan-lanjutan">
+                ✅ Tindakan Lanjutan
+            </button>
+        </div>
+    </div>
+
     <!-- Main Content -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Left Column - Activity Info -->
-        <div class="lg:col-span-2">
+        <!-- Left Column - Activity Info (Data Teknis Tab) -->
+        <div class="lg:col-span-2" id="tab-content-data-teknis">
             <!-- Activity Details Card -->
             <div class="bg-white rounded-lg border border-slate-200 shadow-sm p-6 mb-6">
                 <h2 class="text-lg font-bold text-slate-900 mb-4">Informasi Aktivitas</h2>
@@ -277,6 +289,11 @@
             </div>
         </div>
 
+        <!-- Tindakan Lanjutan Tab Content -->
+        <div class="lg:col-span-2 hidden" id="tab-content-tindakan-lanjutan">
+            @include('karyawan.gedung.tindak-lanjut.tab-content')
+        </div>
+
         <!-- Right Column - Current Status -->
         <div class="lg:col-span-1">
             <!-- Status Card -->
@@ -339,6 +356,27 @@
         slider.addEventListener('input', (e) => {
             display.textContent = e.target.value + '%';
         });
+    }
+
+    // Tab switching functionality
+    function switchTab(tabName) {
+        // Hide all tabs
+        document.querySelectorAll('[id^="tab-content-"]').forEach(el => {
+            el.classList.add('hidden');
+        });
+        
+        // Show selected tab
+        document.getElementById(`tab-content-${tabName}`).classList.remove('hidden');
+        
+        // Update button styling
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('text-slate-900', 'border-blue-600');
+            btn.classList.add('text-slate-500', 'border-transparent', 'hover:text-slate-700');
+        });
+        
+        const activeBtn = document.querySelector(`[data-tab="${tabName}"]`);
+        activeBtn.classList.remove('text-slate-500', 'border-transparent', 'hover:text-slate-700');
+        activeBtn.classList.add('text-slate-900', 'border-blue-600');
     }
 </script>
 @endsection
